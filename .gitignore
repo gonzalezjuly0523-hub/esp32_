@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Flutter y Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+*.iml
+.idea/
+# Archivos locales
+.DS_Store
+Thumbs.db
+# Credenciales locales del ESP32
+esp32/esp32_monitor/secrets.h 
