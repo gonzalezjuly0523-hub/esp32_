@@ -22,9 +22,13 @@ def leer_distancia() -> float:
 def leer_potenciometro() -> float:
     return round(uniform(0.0, 100.0), 1)
 
-SENSORES: tuple[Sensor, ...] = ( 
-    Sensor("temp_01", "°C", leer_temperatura),
-    Sensor("hum_01", "%", leer_humedad),
-    Sensor("dist_01", "cm", leer_distancia),
-    Sensor("pot_01", "%", leer_potenciometro),
+def leer_luminosidad() -> float:
+    return round(uniform(0.0, 100.0), 1)
+
+SENSORES: tuple[Sensor, ...] = (
+ Sensor("temp_01", "°C", leer_temperatura),
+ Sensor("hum_01", "%", leer_humedad),
+ Sensor("dist_01", "cm", leer_distancia),
+ Sensor("pot_01", "%", leer_potenciometro),
+ Sensor("luz_01", "%", leer_luminosidad),
 )

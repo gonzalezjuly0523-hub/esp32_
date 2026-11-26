@@ -45,6 +45,14 @@ class ConfiguracionSensor {
         maximo: 100,
       );
     }
+    if (id.startsWith('luz')) {
+      return const ConfiguracionSensor(
+        nombre: 'Luminosidad',
+        icono: Icons.light_mode_outlined,
+        minimo: 0,
+        maximo: 100,
+      );
+    }
     return ConfiguracionSensor(
       nombre: id,
       icono: Icons.sensors_outlined,
