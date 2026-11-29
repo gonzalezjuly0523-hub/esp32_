@@ -5,5 +5,5 @@ using FuncionLectura = float (*)();
 void iniciarSensores();
 void actualizarSensores();
 size_t copiarLecturas(LecturaSensor* destino,
- size_t capacidad);
+    size_t capacidad);
  
