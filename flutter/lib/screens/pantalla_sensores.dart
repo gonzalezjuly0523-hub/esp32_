@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../controllers/sensor_controller.dart';
 import '../models/configuracion_sensor.dart';
 import '../widgets/tarjeta_sensor.dart';
+import '../widgets/grafica_distancia.dart';
 
 class PantallaSensores extends StatefulWidget {
   const PantallaSensores({super.key});
@@ -14,6 +15,7 @@ class _PantallaSensoresState extends State<PantallaSensores> {
   final SensorController _controlador = SensorController();
   final TextEditingController _host = TextEditingController(text: '127.0.0.1');
   final TextEditingController _puerto = TextEditingController(text: '8000');
+  bool _mostrarGrafica = true;
   @override
   void initState() {
     super.initState();
@@ -167,6 +169,14 @@ class _PantallaSensoresState extends State<PantallaSensores> {
                     );
                   },
                 ),
+              const SizedBox(height: 16),
+              SwitchListTile.adaptive(
+                title: const Text('Mostrar gráfica de distancia'),
+                value: _mostrarGrafica,
+                onChanged: (valor) => setState(() => _mostrarGrafica = valor),
+              ),
+              if (_mostrarGrafica)
+                GraficaDistancia(muestras: _controlador.historialDistancia),
             ],
           );
         },

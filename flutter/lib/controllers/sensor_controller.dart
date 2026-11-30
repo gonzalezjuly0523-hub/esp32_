@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../models/respuesta_sensores.dart';
 import '../repositories/sensor_repository.dart';
 import '../services/http_sensor_service.dart';
+import '../models/muestra_distancia.dart'; 
 
 class SensorController extends ChangeNotifier {
   SensorRepository? _repositorio;
@@ -16,6 +17,27 @@ class SensorController extends ChangeNotifier {
   String? error;
   bool activo = false;
   bool get cargando => _ocupado;
+  final List<MuestraDistancia> historialDistancia = [];
+int? _ultimoTiempoDistancia;
+void _registrarDistancia(RespuestaSensores respuesta) {
+if (_ultimoTiempoDistancia == respuesta.tiempoMs) return;
+for (final lectura in respuesta.lecturas) {
+if (lectura.id != 'dist_01' || !lectura.valor.isFinite) continue;
+_ultimoTiempoDistancia = respuesta.tiempoMs;
+historialDistancia.add(MuestraDistancia(
+instante: DateTime.now(),
+centimetros: lectura.valor,
+));
+if (historialDistancia.length > 60) {
+historialDistancia.removeAt(0);
+}
+break;
+}
+}
+void _limpiarHistorial() {
+historialDistancia.clear();
+_ultimoTiempoDistancia = null;
+}
   void conectar({required String host, required int puerto}) {
     if (host.trim().isEmpty || puerto < 1 || puerto > 65535) {
       throw const FormatException('Indicar host y puerto válidos.');
@@ -30,6 +52,7 @@ class SensorController extends ChangeNotifier {
     _ocupado = false;
     datos = null;
     error = null;
+    _limpiarHistorial();
     notifyListeners();
     actualizar();
     _temporizador = Timer.periodic(
@@ -48,6 +71,7 @@ class SensorController extends ChangeNotifier {
       final nuevo = await repositorioActual.obtener();
       if (_destruido || versionActual != _version) return;
       datos = nuevo;
+      _registrarDistancia(nuevo);
       error = null;
     } catch (e) {
       if (_destruido || versionActual != _version) return;
@@ -69,6 +93,7 @@ class SensorController extends ChangeNotifier {
     datos = null;
     error = null;
     _ocupado = false;
+    _limpiarHistorial();
     notifyListeners();
   }
 
