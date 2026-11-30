@@ -4,6 +4,7 @@
 #include "potenciometro.h"
 #include "dht22_sensor.h"
 #include "ultrasonico.h"
+#include "potenciometro_2.h"
 namespace {
  constexpr size_t MAX_SENSORES = 8;
  constexpr unsigned long INTERVALO_MS = 2000;
@@ -29,10 +30,12 @@ void iniciarSensores() {
  iniciarPotenciometro();
  iniciarDht22();
  iniciarUltrasonico();
+ iniciarPotenciometro2();
  registrar("pot_01", "%", leerPotenciometro);
  registrar("temp_01", "°C", leerTemperatura);
  registrar("hum_01", "%", leerHumedad);
  registrar("dist_01", "cm", leerDistancia);
+ registrar("pot_02", "%", leerPotenciometro2);
 }
 void actualizarSensores() {
  const unsigned long ahora = millis();
