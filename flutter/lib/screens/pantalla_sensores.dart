@@ -107,6 +107,15 @@ class _PantallaSensoresState extends State<PantallaSensores> {
                         : null,
                     child: const Text('Desconectar'),
                   ),
+                  OutlinedButton.icon(
+                    onPressed: _controlador.conectandoBle
+                        ? null
+                        : () {
+                            _controlador.conectarBle();
+                          },
+                    icon: const Icon(Icons.bluetooth),
+                    label: const Text('Conectar BLE'),
+                  ),
                 ],
               ),
               const SizedBox(height: 14),
