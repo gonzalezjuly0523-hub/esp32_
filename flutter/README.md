@@ -15,3 +15,20 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Evidencias
+
+### 1. Historial de commits
+![Historial de commits del repositorio](../evidencias/historial_commits.PNG)
+
+### 2. Gráfica por HTTP
+Lecturas del ESP32 recibidas por HTTP y graficadas en la app:
+
+![Pantalla de conexión HTTP](../evidencias/HTTP_.png)
+![Gráfica de lecturas por HTTP](../evidencias/HTTP_grafica.png)
+
+### 3. Conexión BLE con gráfica
+Selector de dispositivo BLE y gráfica de lecturas en tiempo real:
+
+![Selector / conexión BLE](../evidencias/BLE_.png)
+![Gráfica de lecturas por BLE](../evidencias/BLE_grafica.png)
